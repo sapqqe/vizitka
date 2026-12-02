@@ -39,7 +39,6 @@
 
 /* ---------- Цвета и шрифты сайта ---------- */
 :root {
-    /* ЗАДАНИЕ 2: поменяй акцентный цвет на свой (сейчас стоит бирюзовый из шаблона) */
     --accent: #1abc9c;
 
     --ink: #16181d;
@@ -249,7 +248,11 @@ a {
 .masthead-photo::before {
     content: "";
     position: absolute;
-    inset: 0;
+    /* подложка только под картинкой, подпись остаётся ниже */
+    top: 0;
+    left: 0;
+    right: 0;
+    aspect-ratio: 1;
     border-radius: 32px;
     background: var(--accent);
     transform: translate(18px, 18px);
@@ -263,6 +266,12 @@ a {
     object-fit: cover;
     border-radius: 32px;
     background: var(--ink-soft);
+}
+.masthead-photo figcaption {
+    position: relative;
+    margin-top: 32px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.62);
 }
 
 /* ---------- Подписи разделов ---------- */
@@ -657,6 +666,9 @@ a {
     }
     .masthead-photo::before {
         transform: translate(12px, 12px);
+    }
+    .masthead-photo figcaption {
+        margin-top: 24px;
     }
     .about-grid,
     .contacts-grid {

@@ -50,8 +50,8 @@
                         </div>
                     </div>
                     <figure class="masthead-photo">
-                        <!-- ЗАДАНИЕ 3: поставь сюда своё фото (файл в assets/img/) и напиши alt — что на фото-->
-                        <img src="assets/img/avataaars.svg" alt="..." width="480" height="480" />
+                        <img src="assets/img/dog-480.webp" srcset="assets/img/dog-480.webp 480w, assets/img/dog-660.webp 660w" sizes="(max-width: 991.98px) 240px, 420px" alt="Рыжий шпиц лежит на кровати, укутавшись в одеяло" width="480" height="480" />
+                        <figcaption>Мой шпиц Боня — главный тестировщик моих проектов</figcaption>
                     </figure>
                 </div>
             </div>
@@ -64,8 +64,9 @@
                 <h2 class="page-section-heading">Кто я и&nbsp;чем занимаюсь</h2>
                 <div class="about-grid">
                     <div class="about-text">
-                        <!-- ЗАДАНИЕ 1: напиши здесь о себе своими словами, не меньше 300 символов (2–3 абзаца по <p>)-->
-                        <p>Текст о себе появится здесь.</p>
+                        <p>Я учусь на первом курсе ГУАП по направлению «Прикладная информатика», профиль — искусственный интеллект и анализ данных. Программировать начал с игр: вместе с командой делаю в Roblox игру Party Cleanup!, где нужно прибрать дом после вечеринки, пока не вернулись родители.</p>
+                        <p>Ещё делаю Telegram-ботов под свои задачи. Бот учёта смен считает часы и зарплату, а Gym Log — мини-приложение для записи тренировок: в App Store такие приложения либо с рекламой, либо платные, поэтому я сделал своё. Код пишу вместе с ИИ-ассистентами: продумываю, что нужно, проверяю и довожу до рабочего состояния.</p>
+                        <p>Сейчас изучаю Python и машинное обучение, а в свободное время хожу в зал — оттуда и появилась идея Gym Log.</p>
                     </div>
                     <dl class="about-facts">
                         <div><dt>Учёба</dt><dd>ГУАП, «Прикладная информатика», 1&nbsp;курс</dd></div>
@@ -123,7 +124,16 @@
                             <span class="work-meta">3D-сцена в Blender</span>
                         </figcaption>
                     </figure>
-                    <!-- ЗАДАНИЕ 4: скопируй блок «Работа 4» сюда и сделай из него пятую работу (картинки models-600 и models-1200)-->
+                    <!-- Работа 5-->
+                    <figure class="work">
+                        <button class="work-open" type="button" data-full="assets/img/works/models-1200.webp">
+                            <img src="assets/img/works/models-600.webp" srcset="assets/img/works/models-600.webp 600w, assets/img/works/models-1200.webp 1200w" sizes="(min-width: 992px) 33vw, (min-width: 576px) 50vw, 100vw" alt="Пиньята-ослик и розовый надувной замок, 3D-модели" width="1200" height="750" loading="lazy" />
+                        </button>
+                        <figcaption>
+                            <span class="work-title">3D-модели</span>
+                            <span class="work-meta">Пиньята и надувной замок для Party Cleanup!</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
