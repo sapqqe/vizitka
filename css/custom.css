@@ -1,0 +1,719 @@
+/*
+ * Мои стили поверх шаблона Freelancer (Start Bootstrap, MIT).
+ * Шаблон (css/styles.css) не меняется — всё, что ниже, переопределяет его.
+ */
+
+/* ---------- Шрифты с кириллицей (в шаблоне Lato — без кириллицы) ---------- */
+@font-face {
+    font-family: "Unbounded";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../assets/fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Unbounded";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../assets/fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Цвета и шрифты сайта ---------- */
+:root {
+    /* ЗАДАНИЕ 2: поменяй акцентный цвет на свой (сейчас стоит бирюзовый из шаблона) */
+    --accent: #1abc9c;
+
+    --ink: #16181d;
+    --ink-soft: #23262e;
+    --paper: #f4f0e8;
+    --card: #fffdf8;
+    --line: rgba(22, 24, 29, 0.14);
+    --muted: rgba(22, 24, 29, 0.62);
+    --error: #c2362b;
+    --font-display: "Unbounded", "Arial Black", sans-serif;
+    --font-body: "Manrope", "Segoe UI", sans-serif;
+    --nav-h: 72px;
+
+    --bs-font-sans-serif: var(--font-body);
+    --bs-body-font-family: var(--font-body);
+}
+
+html {
+    scroll-padding-top: var(--nav-h);
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--font-display);
+    text-transform: none;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ---------- Меню ---------- */
+#mainNav {
+    background: var(--ink);
+    font-family: var(--font-display);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    transition: padding 0.25s, box-shadow 0.25s;
+}
+#mainNav.navbar-shrink {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#mainNav .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+.brand-mark {
+    width: 34px;
+    height: 34px;
+}
+.brand-mark rect {
+    fill: var(--accent);
+}
+.brand-mark path {
+    fill: var(--ink);
+}
+#mainNav .navbar-nav {
+    margin-top: 0.5rem;
+}
+#mainNav .navbar-nav li.nav-item a.nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.75rem 0;
+}
+#mainNav .navbar-nav li.nav-item a.nav-link:hover,
+#mainNav .navbar-nav li.nav-item a.nav-link.active {
+    background: transparent;
+    color: var(--accent);
+}
+#mainNav .navbar-toggler {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.8rem;
+    background: transparent;
+}
+#mainNav .navbar-toggler svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    fill: none;
+}
+@media (min-width: 992px) {
+    #mainNav,
+    #mainNav.navbar-shrink {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    #mainNav .navbar-toggler {
+        display: none;
+    }
+    #mainNav .navbar-nav {
+        margin-top: 0;
+        gap: 0.5rem;
+    }
+    #mainNav .navbar-nav li.nav-item a.nav-link {
+        padding: 0.5rem 0.9rem;
+    }
+}
+
+/* ---------- Кнопки ---------- */
+.btn-accent,
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+.btn-accent {
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    color: var(--ink);
+}
+.btn-accent:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ink);
+    transform: translateY(-2px);
+}
+.btn-ghost {
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+.btn-ghost:hover {
+    border-color: #fff;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Главная ---------- */
+.masthead {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+    padding-top: calc(var(--nav-h) + 4rem);
+    padding-bottom: 5rem;
+}
+.masthead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+.eyebrow {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.masthead .masthead-heading {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.3rem, 6.2vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+.masthead .masthead-subheading {
+    max-width: 34rem;
+    margin-bottom: 2.25rem;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+.masthead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+.masthead-photo {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+}
+.masthead-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    background: var(--accent);
+    transform: translate(18px, 18px);
+}
+.masthead-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 32px;
+    background: var(--ink-soft);
+}
+
+/* ---------- Подписи разделов ---------- */
+.page-section {
+    padding: 6rem 0;
+}
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.section-label span {
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--ink);
+    letter-spacing: 0.05em;
+}
+.page-section .page-section-heading {
+    margin: 0 0 2.75rem;
+    font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+/* ---------- Обо мне ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+}
+.about-text p {
+    font-size: 1.2rem;
+    line-height: 1.65;
+}
+.about-facts {
+    margin: 0;
+}
+.about-facts div {
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+}
+.about-facts div:last-child {
+    border-bottom: 1px solid var(--line);
+}
+.about-facts dt {
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.about-facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- Портфолио: сетка на CSS Grid ---------- */
+.portfolio {
+    background: var(--ink);
+    color: #fff;
+}
+.portfolio .section-label {
+    color: rgba(255, 255, 255, 0.6);
+}
+.portfolio .page-section-heading {
+    color: #fff;
+}
+.works {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+}
+.work {
+    margin: 0;
+}
+.work--wide {
+    grid-column: span 2;
+}
+.work-open {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 21vw, 290px);
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink-soft);
+    cursor: zoom-in;
+}
+.work-open img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.work-open:hover img {
+    transform: scale(1.04);
+}
+.work figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.9rem;
+}
+.work-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.work-meta {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.62);
+}
+.work-meta a {
+    color: var(--accent);
+    text-decoration: none;
+}
+.work-meta a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Контакты и форма ---------- */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 4rem;
+    align-items: start;
+}
+.contacts-lead {
+    max-width: 30rem;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+}
+.contact-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.contact-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.contact-list a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+}
+.contact-list svg {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border-radius: 50%;
+    background: var(--ink);
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+.contact-form {
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--card);
+}
+.field {
+    margin-bottom: 0.5rem;
+}
+.field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+.field input,
+.field textarea {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    color: var(--ink);
+    transition: border-color 0.2s;
+}
+.field textarea {
+    resize: vertical;
+    min-height: 8rem;
+}
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--ink);
+    outline: none;
+}
+.field.is-invalid input,
+.field.is-invalid textarea {
+    border-color: var(--error);
+}
+.field-error {
+    min-height: 1.4rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--error);
+}
+.contact-form .btn-accent:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.form-status {
+    margin: 1rem 0 0;
+    font-weight: 600;
+}
+.form-status:empty {
+    display: none;
+}
+.form-status.is-ok {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--paper);
+}
+
+/* ---------- Футер ---------- */
+.footer {
+    padding: 0;
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+}
+.footer p {
+    margin: 0;
+}
+.footer-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.footer-note {
+    color: rgba(255, 255, 255, 0.6);
+}
+.footer-contacts {
+    display: grid;
+    gap: 0.3rem;
+}
+.footer-contacts a {
+    color: #fff;
+    text-decoration: none;
+}
+.footer-contacts a:hover {
+    color: var(--accent);
+}
+.social {
+    display: flex;
+    gap: 0.75rem;
+}
+.social-link {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #fff;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.social-link svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.social-link--fill svg {
+    fill: currentColor;
+    stroke: none;
+}
+.social-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+}
+.copyright {
+    padding: 1.25rem 0;
+    background: #0e1013;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: left;
+}
+
+/* ---------- Просмотр работы ---------- */
+.lightbox {
+    width: min(1100px, 92vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #fff;
+    overflow: hidden;
+}
+.lightbox::backdrop {
+    background: rgba(10, 11, 14, 0.85);
+}
+.lightbox img {
+    display: block;
+    width: 100%;
+    max-height: calc(92vh - 4rem);
+    object-fit: contain;
+    background: #000;
+}
+.lightbox-caption {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+}
+.lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(22, 24, 29, 0.8);
+    color: #fff;
+    cursor: pointer;
+}
+.lightbox-close svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 991.98px) {
+    :root {
+        --nav-h: 64px;
+    }
+    #mainNav .navbar-collapse {
+        padding-bottom: 0.5rem;
+    }
+    .masthead {
+        padding-top: calc(var(--nav-h) + 2.5rem);
+        padding-bottom: 4rem;
+    }
+    .masthead-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .masthead-photo {
+        order: -1;
+        justify-self: start;
+        max-width: 240px;
+    }
+    .masthead-photo::before {
+        transform: translate(12px, 12px);
+    }
+    .about-grid,
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .works {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work-open {
+        height: clamp(180px, 30vw, 260px);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .social {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 575.98px) {
+    .page-section {
+        padding: 4.5rem 0;
+    }
+    .masthead .masthead-subheading,
+    .about-text p,
+    .contacts-lead {
+        font-size: 1.08rem;
+    }
+    .works {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .work--wide {
+        grid-column: auto;
+    }
+    .work-open {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+    .contact-form {
+        padding: 1.25rem;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* Номер телефона не переносится на другую строку */
+a[href^="tel:"] {
+    white-space: nowrap;
+}
