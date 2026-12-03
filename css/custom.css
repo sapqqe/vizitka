@@ -340,6 +340,40 @@ a {
     font-weight: 600;
 }
 
+/* ---------- Учёба и планы ---------- */
+.plans-heading {
+    margin: 4.5rem 0 1.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: var(--ink);
+}
+.plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.plan {
+    padding: 1.5rem 1.6rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+}
+.plan h4 {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+}
+.plan p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.6;
+}
+
 /* ---------- Портфолио: сетка на CSS Grid ---------- */
 .portfolio {
     background: var(--ink);
@@ -674,6 +708,12 @@ a {
     .contacts-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
+    }
+    .plans {
+        grid-template-columns: 1fr;
+    }
+    .plans-heading {
+        margin-top: 3.5rem;
     }
     .works {
         grid-template-columns: repeat(2, minmax(0, 1fr));
